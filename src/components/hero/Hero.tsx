@@ -202,12 +202,12 @@ export default function Hero() {
           <div className="lg:col-span-5 relative flex justify-center">
             
             {/* Floating Orbiting Skill Tags */}
-            <div className="absolute -top-4 -left-4 z-20 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-cyan-300 text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)] animate-bounce" style={{ animationDuration: "6s" }}>
+            <div className="absolute -top-4 -left-4 z-20 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-cyan-300 text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
               <Code2 className="w-3.5 h-3.5 text-cyan-400" />
               React.js
             </div>
 
-            <div className="absolute top-1/2 -right-6 z-20 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-purple-500/40 text-purple-300 text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(168,85,247,0.3)] animate-bounce" style={{ animationDuration: "5s", animationDelay: "1s" }}>
+            <div className="absolute top-1/2 -right-6 z-20 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-purple-500/40 text-purple-300 text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
               <Cpu className="w-3.5 h-3.5 text-purple-400" />
               Node.js & Express
             </div>

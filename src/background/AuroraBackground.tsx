@@ -17,7 +17,7 @@ import {
   SPOTLIGHT_SECONDARY_OPACITY_MULTIPLIER,
 } from '../constants/auroraConfig';
 import { useAuroraDevStore } from '../constants/auroraDevStore';
-import { getBreathingPhase, lerp } from '../utils/math';
+import { lerp } from '../utils/math';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useDeviceTier } from '../hooks/useDeviceTier';
 import { useMousePosition } from '../hooks/useMousePosition';
@@ -45,11 +45,7 @@ export function AuroraBackground() {
       const s = smoothedMouse.current;
       s.x = lerp(s.x, m.x, smoothing);
       s.y = lerp(s.y, m.y, smoothing);
-      const dev = useAuroraDevStore.getState();
-      const breath = reducedMotion
-        ? 1
-        : getBreathingPhase(dev.breathingCycleMs, dev.breathingDepth);
-      const baseOpacity = SPOTLIGHT_BASE_OPACITY * breath;
+      const baseOpacity = SPOTLIGHT_BASE_OPACITY;
       const opacity = m.active
         ? baseOpacity
         : baseOpacity * SPOTLIGHT_INACTIVE_OPACITY_MULTIPLIER;

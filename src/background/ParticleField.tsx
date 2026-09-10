@@ -51,7 +51,6 @@ import type { MousePos } from '../hooks/useMousePosition';
 import {
   clamp,
   distSq,
-  getBreathingPhase,
   lerp,
   randRange,
 } from '../utils/math';
@@ -272,8 +271,8 @@ export function ParticleField({
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         const col = palette[p.colorIndex];
-        let alpha = PARTICLE_BASE_ALPHA * breath;
-        let radius = p.baseR * (1 + (breath - 1) * PARTICLE_RADIUS_BREATH_MULT);
+        let alpha = PARTICLE_BASE_ALPHA;
+        let radius = p.baseR;
 
         if (mouse.active) {
           const dSq = distSq(p.x, p.y, mouse.x, mouse.y);
@@ -349,7 +348,7 @@ export function ParticleField({
           const d = Math.sqrt(dSq);
           const k = 1 - d / maxDist;
           const kFaded = Math.pow(k, fadeExp);
-          const alpha = lineMaxAlpha * kFaded * breath;
+          const alpha = lineMaxAlpha * kFaded;
           const width = baseWidth + kFaded * widthBoost;
 
           c.lineWidth = width;
@@ -379,9 +378,7 @@ export function ParticleField({
 
       const { w, h } = sizeRef.current;
       const mouse = mouseRef.current;
-      const breath = reducedMotion
-        ? 1
-        : getBreathingPhase(dev.breathingCycleMs, dev.breathingDepth);
+      const breath = 1;
 
       const cursorRepulseStrength = getEffectiveCursorRepulseStrength(
         dev.cursorRepulseMult

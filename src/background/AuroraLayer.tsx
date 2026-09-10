@@ -15,12 +15,7 @@ import {
   AURORA_POS_TOP_MIN,
   type AuroraDriftName,
 } from '../constants/auroraConfig';
-import {
-  getEffectiveAuroraOpacity,
-  useAuroraDevStore,
-} from '../constants/auroraDevStore';
-import { getBreathingPhase, randRange } from '../utils/math';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { randRange } from '../utils/math';
 
 interface BlobSeed {
   top: string;
@@ -33,7 +28,6 @@ interface BlobSeed {
 }
 
 export function AuroraLayer() {
-  const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
 
   const blobs = useMemo<BlobSeed[]>(() => {
@@ -55,44 +49,15 @@ export function AuroraLayer() {
     return seeds;
   }, []);
 
-  const blobRefs = useRef<Array<HTMLDivElement | null>>([]);
-
-  useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      const dev = useAuroraDevStore.getState();
-      const baseOpacity = getEffectiveAuroraOpacity(dev.auroraOpacityMult);
-      const phase = reducedMotion
-        ? 1
-        : getBreathingPhase(dev.breathingCycleMs, dev.breathingDepth);
-      const opacity = baseOpacity * phase;
-      const items = blobRefs.current;
-      for (let i = 0; i < items.length; i++) {
-        const el = items[i];
-        if (el) {
-          el.style.opacity = String(opacity);
-        }
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [reducedMotion]);
-
   return (
     <div
       ref={rootRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${
-        reducedMotion ? 'aurora-reduced-motion' : ''
-      }`}
+      className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {blobs.map((b, i) => (
         <div
           key={i}
-          ref={(el) => {
-            blobRefs.current[i] = el;
-          }}
           className="aurora-blob absolute rounded-full"
           style={{
             top: b.top,
