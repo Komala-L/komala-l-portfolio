@@ -3,107 +3,132 @@
 @tailwind utilities;
 
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  line-height: 1.5;
-  font-weight: 400;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg-base: #f8f8fc;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-elevated: #ffffff;
+  --border-subtle: rgba(17, 17, 27, 0.09);
+  --border-accent: rgba(124, 58, 237, 0.35);
+  --text-primary: #0d0d14;
+  --text-secondary: #4b5063;
+  --text-muted: #71768b;
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --grid-line: rgba(124, 58, 237, 0.06);
+  --spotlight: rgba(124, 58, 237, 0.14);
 }
 
-@keyframes floatCard {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
+.dark {
+  --bg-base: #050507;
+  --bg-surface: rgba(14, 14, 21, 0.78);
+  --bg-elevated: #11111a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(139, 92, 246, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a1b5;
+  --text-muted: #6c6c82;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --spotlight: rgba(139, 92, 246, 0.22);
 }
 
-.animate-float {
-  animation: floatCard 4s ease-in-out infinite;
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-base);
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
-.animate-float-slow {
-  animation: float 6s ease-in-out infinite;
+/* Subtle architectural dot/line grid background */
+.bg-architect-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Firefox Scrollbar Support */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #06b6d4 #020617;
+/* Glass card surface with mouse-tracked sheen hook */
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
 }
 
-/* Chrome, Edge, Safari WebKit Scrollbar */
+.glass-card:hover {
+  border-color: var(--border-accent);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Violet gradient text */
+.text-violet-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 52%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .text-violet-gradient {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Minimal custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 7px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #020617; /* Dark Slate background */
-  border-left: 1px solid rgba(6, 182, 212, 0.15);
+  background: var(--bg-base);
 }
-
-/* The Movable Scroll Thumb */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #06b6d4 0%, #a855f7 100%);
+  background: rgba(139, 92, 246, 0.35);
   border-radius: 9999px;
-  border: 2px solid #020617;
-  box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.8);
-  transition: all 0.3s ease;
 }
-
-/* Thumb Hover Glow Effect */
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #22d3ee 0%, #c084fc 100%);
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.8), 0 0 25px rgba(168, 85, 247, 0.6);
+  background: rgba(139, 92, 246, 0.65);
 }
 
-/* Top Scroll Arrow Button */
-::-webkit-scrollbar-button:single-button:vertical:decrement {
-  height: 16px;
-  background-color: #020617;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'/></svg>");
-  background-repeat: no-repeat;
-  background-position: center;
-  border-bottom: 1px solid rgba(6, 182, 212, 0.2);
-}
-
-::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-  background-color: rgba(6, 182, 212, 0.2);
-}
-
-/* Bottom Scroll Arrow Button */
-::-webkit-scrollbar-button:single-button:vertical:increment {
-  height: 16px;
-  background-color: #020617;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a855f7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-  background-repeat: no-repeat;
-  background-position: center;
-  border-top: 1px solid rgba(168, 85, 247, 0.2);
-}
-
-::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-  background-color: rgba(168, 85, 247, 0.2);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
