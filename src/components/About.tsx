@@ -10,17 +10,17 @@ const PILLARS = [
   {
     icon: Server,
     title: 'Backend Architecture',
-    desc: 'MVC + Service Layer boundaries, Zod validation, HTTP-only JWT rotation, and Winston logging.',
+    desc: 'FastAPI & Node.js MVC + Service Layer APIs, Pydantic v2 & Zod validation, and HTTP-only JWT rotation.',
+  },
+  {
+    icon: Code2,
+    title: 'Applied & Agentic AI',
+    desc: 'Gemini Live WebSockets, Groq fallback routing, PostgreSQL (pgvector) RAG, and automated LLM evals.',
   },
   {
     icon: Layers,
     title: 'Data & Real-Time',
-    desc: 'MongoDB GeoJSON 2dsphere indexing, ACID multi-document sessions, and Socket.IO messaging.',
-  },
-  {
-    icon: Code2,
-    title: 'Full-Stack Craft',
-    desc: 'Responsive React & Tailwind interfaces backed by Docker Compose and clean CI/CD deployments.',
+    desc: 'MongoDB GeoJSON 2dsphere indexing, ACID multi-document sessions, Socket.IO chat, and Docker Compose.',
   },
 ];
 

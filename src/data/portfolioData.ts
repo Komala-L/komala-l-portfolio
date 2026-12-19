@@ -2,7 +2,7 @@ export interface ProjectArchitecture {
   pattern: string;
   pipeline: string[];
   securityHighlights: string[];
-  keyEndpoints: { method: 'GET' | 'POST' | 'PATCH' | 'DELETE'; path: string; note: string }[];
+  keyEndpoints: { method: 'GET' | 'POST' | 'PATCH' | 'DELETE' | 'WS'; path: string; note: string }[];
   deployment: string;
 }
 
@@ -14,7 +14,7 @@ export interface ProjectItem {
   tier: 'flagship' | 'secondary';
   category: 'Full Stack' | 'Backend' | 'Frontend' | 'AI';
   period: string;
-  visualType: 'geojson' | 'ledger' | 'audio' | 'minimal';
+  visualType: 'archlive' | 'geojson' | 'ledger' | 'audio' | 'minimal';
   metrics: string[];
   tech: string[];
   githubUrl: string;
@@ -25,7 +25,7 @@ export interface ProjectItem {
 export interface SkillItem {
   name: string;
   short: string;
-  category: 'Frontend' | 'Backend' | 'Databases' | 'Languages' | 'Tools & Cloud';
+  category: 'AI / LLM' | 'Frontend' | 'Backend' | 'Databases' | 'Languages' | 'Tools & Cloud';
   accent: string;
 }
 
@@ -71,61 +71,100 @@ export interface CertificationItem {
 export const PROFILE = {
   name: 'Komala L',
   displayBrand: 'K',
-  role: 'Full Stack Developer',
-  subRole: 'Backend-Focused Full-Stack Engineer',
+  role: 'Full Stack & Agentic AI Engineer',
+  subRole: 'Backend-Focused Full-Stack & AI Engineer',
   location: 'Bengaluru, Karnataka, India',
   email: 'lk0106687@gmail.com',
   github: 'https://github.com/Komala-L',
   githubAllRepos: 'https://github.com/Komala-L?tab=repositories',
-  linkedin: 'https://www.linkedin.com/in/komala--l/',
+  // Keep whichever URL actually opens your live LinkedIn profile:
+  linkedin: 'https://www.linkedin.com/in/komala-l-dev',
   resumePath: '/Komala_L_Resume.pdf',
   portraitPath: '/portrait.jpg',
   heroTagline:
-    'I architect resilient Node.js backends, MongoDB GeoJSON discovery engines, ACID-safe financial systems, and fluid React interfaces.',
+    'I engineer real-time AI studios, scalable Node.js & FastAPI backends, MongoDB GeoJSON discovery engines, and ACID-safe financial systems.',
   aboutParagraphs: [
-    'I am a backend-focused Full Stack Developer who cares deeply about what happens under the hood—from MVC and Service Layer boundaries to MongoDB spatial indexing, transactional integrity, and clean API contracts.',
-    'Across full-stack builds like Nexora, Aegis Banking Backend, and Soundify, I focus on writing predictable, maintainable code backed by Zod payload validation, HTTP-only JWT rotation, real-time Socket.IO messaging, and reproducible Docker Compose environments.',
-    'Alongside shipping MERN applications, I sharpen algorithmic problem-solving daily in C++ (DSA) and document architecture flows so every system I build is easy to reason about, test, and scale.',
+    'I am a backend-focused Full Stack & AI Developer who cares deeply about what happens under the hood—from FastAPI and Express MVC/Service Layer boundaries to PostgreSQL (pgvector) retrieval, MongoDB spatial indexing, and transactional integrity.',
+    'Across flagship builds like ArchLive AI, Nexora, and Aegis Banking Backend, I focus on shipping reliable, production-ready code backed by Gemini Live & Groq fallback routing, Pydantic v2 & Zod validation, HTTP-only JWT rotation, Socket.IO real-time messaging, 138 passing pytest tests, and Docker deployments.',
+    'Alongside building full-stack and agentic AI applications, I practice algorithmic problem-solving daily in C++ (DSA) and document architecture flows so every system I build is easy to reason about, test, and scale.',
   ],
 };
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'nexora',
-    title: 'Nexora — Expand Your Orbit',
-    tagline: 'Location-Aware Social Discovery & Real-Time Messaging Platform',
+    id: 'archlive',
+    title: 'ArchLive AI — System Design Studio',
+    tagline: 'Voice-Driven Real-Time Architecture Studio & Chaos Simulator',
     summary:
-      'Full-stack spatial discovery platform built on MongoDB GeoJSON 2dsphere indexes ($nearSphere across 2km–1000km), 30+ versioned REST APIs, Socket.IO messaging with cursor pagination, JWT cookie rotation, Admin moderation suite, and multi-container Docker Compose + Nginx orchestration.',
+      'Interactive system design studio where spoken or typed commands edit live architecture diagrams via Gemini Live API over WebSockets with automatic Groq text fallback. Features traffic load simulation, chaos outage testing with AI Auto-Heal, a timed mock-interview rubric grader, PostgreSQL (pgvector) pattern retrieval, and PNG/Mermaid/Markdown ADR exports.',
+    tier: 'flagship',
+    category: 'AI',
+    period: 'Nov 2026 – Dec 2026',
+    visualType: 'archlive',
+    metrics: ['138 Pytest Pass', 'Gemini Live + Groq', 'pgvector RAG'],
+    tech: ['React.js', 'TypeScript', 'FastAPI', 'PostgreSQL (pgvector)', 'Gemini Live API', 'Groq', 'Docker', 'Pytest'],
+    githubUrl: 'https://github.com/Komala-L/archlive-ai',
+    liveUrl: 'https://archlive-ai.vercel.app/',
+    architecture: {
+      pattern: 'React + TypeScript Canvas · FastAPI Async Backend · Dual-Model AI Gateway',
+      pipeline: [
+        'Voice / Text Command',
+        'WebSocket / FastAPI + Pydantic v2',
+        'Gemini Live · Groq Fallback',
+        'Neon PostgreSQL (pgvector)',
+        'Traffic Sim / Chaos Auto-Heal',
+      ],
+      securityHighlights: [
+        'Strict Pydantic v2 (backend) & Zod (frontend) schema validation across every diagram mutation payload',
+        'Automatic Groq fallback path ensures uninterrupted text-based diagram editing when Gemini text limits trigger',
+        'Verified with 138 passing pytest tests and an automated LLM evaluation pipeline before deployment',
+        'Containerized FastAPI backend deployed on Render paired with Vercel frontend and Neon pgvector storage',
+      ],
+      keyEndpoints: [
+        { method: 'WS', path: '/ws/live', note: 'Bi-directional Gemini Live voice-to-diagram stream' },
+        { method: 'POST', path: '/api/architecture/edit', note: 'Validated AI diagram edit with Groq fallback' },
+        { method: 'POST', path: '/api/simulation/chaos', note: 'Traffic load, outage injection & AI Auto-Heal' },
+        { method: 'POST', path: '/api/interview/grade', note: 'Timed mock-interview rubric evaluation' },
+      ],
+      deployment: 'Frontend on Vercel · Dockerized FastAPI on Render · Neon PostgreSQL (pgvector)',
+    },
+  },
+  {
+    id: 'nexora',
+    title: 'Nexora — AI-Powered People Discovery',
+    tagline: 'Spatial Discovery, Semantic Matching & Real-Time Messaging Platform',
+    summary:
+      'Full-stack AI people discovery platform spanning 30+ versioned REST APIs. Combines MongoDB GeoJSON 2dsphere proximity search, embedding-based semantic matching, natural-language people search (Orbit AI Concierge), real-time Socket.IO messaging with online presence and read receipts, Gemini multimodal screenshot moderation for admins, and a 1-Click Demo Sandbox.',
     tier: 'flagship',
     category: 'Full Stack',
-    period: 'Jul 2026 – Oct 2026',
+    period: 'Jul 2026 – Nov 2026',
     visualType: 'geojson',
-    metrics: ['30+ REST APIs', 'GeoJSON 2dsphere', 'Docker + Nginx'],
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'Zod', 'Cloudinary', 'Docker Compose'],
+    metrics: ['30+ REST APIs', 'Semantic + GeoJSON', '1-Click Demo'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB (GeoJSON)', 'Socket.IO', 'Gemini API', 'Docker Compose'],
     githubUrl: 'https://github.com/Komala-L/nexora',
     liveUrl: 'https://nexora-delta-ochre.vercel.app/',
     architecture: {
-      pattern: 'MVC + Dedicated Service Layer + Socket.IO Gateway',
+      pattern: 'MVC + Dedicated Service Layer + Socket.IO Gateway + Gemini AI Services',
       pipeline: [
-        'React + Nginx Client',
-        'Auth & Zod Middleware',
-        'Express Controllers',
-        'Domain Service Layer',
-        'MongoDB 2dsphere / Socket.IO',
+        'React + Tailwind Client',
+        'Auth, RBAC & Zod Middleware',
+        'Express Controllers & Services',
+        'MongoDB 2dsphere + Embeddings',
+        'Socket.IO / Gemini Moderation',
       ],
       securityHighlights: [
-        '15-min JWT access tokens + 7-day rotating refresh tokens in HTTP-only SameSite=Strict cookies',
-        'Strict separation of public discovery coordinates vs. private user location fields',
-        'Server-enforced conversation participant & connection authorization on REST + Socket events',
-        'Multi-stage Dockerfiles for React/Nginx (port 8080) and Express API (port 5000)',
+        '15-min JWT access tokens + 7-day rotating refresh tokens in HTTP-only SameSite=Strict cookies with strict CORS',
+        'Gemini multimodal screenshot moderation pipeline for admin review workflows alongside RBAC enforcement',
+        'Server-enforced conversation participant authorization with real-time online presence and read receipts',
+        'No-signup 1-Click Demo Sandbox plus multi-container Docker Compose orchestration for local & cloud parity',
       ],
       keyEndpoints: [
-        { method: 'GET', path: '/api/v1/users/nearby', note: 'Indexed $nearSphere geospatial discovery' },
+        { method: 'GET', path: '/api/v1/users/nearby', note: 'Indexed $nearSphere geospatial + semantic discovery' },
+        { method: 'POST', path: '/api/v1/ai/search', note: 'Natural-language people search & Orbit AI Concierge' },
         { method: 'POST', path: '/api/v1/auth/refresh-token', note: 'HTTP-only refresh-token rotation' },
-        { method: 'POST', path: '/api/v1/connections/requests/:userId', note: 'Validated connection workflow' },
-        { method: 'GET', path: '/api/v1/messages/:conversationId', note: 'Cursor-paginated chat history' },
+        { method: 'GET', path: '/api/v1/messages/:conversationId', note: 'Cursor-paginated Socket.IO chat history' },
       ],
-      deployment: 'Frontend on Vercel · Backend on Render · MongoDB Atlas + Cloudinary · Local Docker Compose',
+      deployment: 'Frontend on Vercel · Backend on Render · MongoDB Atlas · Docker Compose',
     },
   },
   {
@@ -171,7 +210,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Full-Stack Music Streaming & Artist Studio App',
     summary:
       'Spotify-inspired full-stack music platform combining a React Context UI with an Express 5 + MongoDB backend. Features separate User and Artist RBAC roles, an Artist dashboard for track/album uploads, Multer stream handling, and ImageKit cloud audio delivery.',
-    tier: 'flagship',
+    tier: 'secondary',
     category: 'Full Stack',
     period: '2026',
     visualType: 'audio',
@@ -296,27 +335,36 @@ export const SKILLS: SkillItem[] = [
   { name: 'Tailwind CSS', short: 'TW', category: 'Frontend', accent: '#22d3ee' },
 
   // Backend
+  { name: 'FastAPI', short: 'FA', category: 'Backend', accent: '#10b981' },
   { name: 'Node.js', short: 'Nd', category: 'Backend', accent: '#22c55e' },
   { name: 'Express.js', short: 'Ex', category: 'Backend', accent: '#a78bfa' },
   { name: 'REST APIs', short: 'API', category: 'Backend', accent: '#8b5cf6' },
   { name: 'Socket.IO', short: 'IO', category: 'Backend', accent: '#c084fc' },
   { name: 'JWT & RBAC', short: 'JWT', category: 'Backend', accent: '#ec4899' },
+  { name: 'Pydantic v2', short: 'Pd', category: 'Backend', accent: '#f43f5e' },
   { name: 'Zod', short: 'Zd', category: 'Backend', accent: '#6366f1' },
 
   // Databases
+  { name: 'PostgreSQL', short: 'PG', category: 'Databases', accent: '#60a5fa' },
   { name: 'MongoDB', short: 'Mg', category: 'Databases', accent: '#10b981' },
   { name: 'Mongoose', short: 'Ms', category: 'Databases', accent: '#ef4444' },
   { name: 'SQL', short: 'SQL', category: 'Databases', accent: '#0ea5e9' },
-  { name: 'PostgreSQL', short: 'PG', category: 'Databases', accent: '#60a5fa' },
 
+  // AI / LLM
+  { name: 'Gemini Live API', short: 'Gm', category: 'AI / LLM', accent: '#6366f1' },
+  { name: 'OpenAI & Groq', short: 'AI', category: 'AI / LLM', accent: '#22d3ee' },
+  { name: 'RAG & pgvector', short: 'RG', category: 'AI / LLM', accent: '#a855f7' },
+  { name: 'Agentic Workflows', short: 'Ag', category: 'AI / LLM', accent: '#ec4899' },
+  
   // Languages
-  { name: 'C++ (DSA)', short: 'C++', category: 'Languages', accent: '#3b82f6' },
-  { name: 'C', short: 'C', category: 'Languages', accent: '#64748b' },
   { name: 'Python', short: 'Py', category: 'Languages', accent: '#facc15' },
+  { name: 'C++ (DSA)', short: 'C++', category: 'Languages', accent: '#3b82f6' },
   { name: 'Java', short: 'Jv', category: 'Languages', accent: '#f97316' },
+  { name: 'C', short: 'C', category: 'Languages', accent: '#64748b' },
 
   // Tools & Cloud
   { name: 'Docker', short: 'Dk', category: 'Tools & Cloud', accent: '#0ea5e9' },
+  { name: 'Pytest', short: 'Pt', category: 'Tools & Cloud', accent: '#38bdf8' },
   { name: 'Git & GitHub', short: 'Git', category: 'Tools & Cloud', accent: '#f43f5e' },
   { name: 'Vercel', short: 'Vc', category: 'Tools & Cloud', accent: '#a855f7' },
   { name: 'Render', short: 'Rn', category: 'Tools & Cloud', accent: '#14b8a6' },
@@ -328,14 +376,14 @@ export const SKILLS: SkillItem[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'oasis',
-    role: 'Web Development & Design Intern',
+    role: 'Web Development Intern',
     company: 'Oasis Infobyte',
-    affiliation: 'MSME Certified · AICTE Affiliated',
+    affiliation: 'AICTE Affiliated',
     period: 'Aug 2025 – Sep 2025',
     stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Git', 'GitHub'],
     highlights: [
-      'Architected modular, responsive client-side interfaces utilizing semantic HTML5, CSS3, and vanilla JavaScript (ES6+), improving cross-browser rendering speed.',
-      'Implemented asynchronous DOM rendering and strict client-side validation routines, eliminating invalid form submissions while maintaining clean Git workflows.',
+      'Built three front-end projects: a responsive landing page, a personal portfolio website, and a temperature converter (Celsius/Fahrenheit/Kelvin) with input validation.',
+      'Managed all project source code on GitHub with clean repositories and documented READMEs.',
     ],
     githubUrl: 'https://github.com/Komala-L/OIBSIP',
     proofUrl: 'https://drive.google.com/drive/folders/1o4Vbxl5i1_Ys0OmjZ26bn0DbdgDhq_EO',
@@ -346,10 +394,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: 'EduNet Foundation',
     affiliation: 'Microsoft Initiative',
     period: 'Apr 2025 – May 2025',
-    stack: ['Python', 'OpenAI API', 'REST Pipelines', 'Prompt Engineering'],
+    stack: ['Python', 'OpenAI API', 'CLI'],
     highlights: [
-      'Engineered an automated conversational backend in Python integrating OpenAI REST endpoints, handling 50+ dynamic context queries per session with structured prompt scaffolding.',
-      'Implemented rate-limit handling and error fallback boundaries, improving chatbot response reliability across edge-case testing.',
+      'Built a Python command-line chatbot using the OpenAI API with structured prompts and clean error handling.',
     ],
     githubUrl: 'https://github.com/Komala-L/AI-ChatBot-using-Python-and-OpenAI',
     proofUrl: 'https://drive.google.com/drive/folders/1F-TJsMzi-Btpv5MfoD9K9pV7lKx-Ddky',
@@ -357,8 +404,8 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const EXPERIENCE_STATS = [
+  { value: '138', label: 'Pytest Tests Passing' },
   { value: '30+', label: 'Versioned REST APIs' },
-  { value: '19', label: 'GitHub Repositories' },
   { value: 'ACID', label: 'Transaction-Safe Ledger' },
   { value: '2', label: 'Tech Internships' },
 ];
@@ -403,6 +450,21 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'oracle-oci-ai',
+    title: 'OCI Certified AI Foundations Associate',
+    issuer: 'Oracle University',
+    date: '16 Dec 2026',
+    credentialId: '103592247OCI26AICFA',
+    verifyUrl:
+      'https://catalog-education.oracle.com/ords/certview/sharebadge?id=fc3d0664a73cc35f0b9151ead5c4ef280210f4e49ceafb9cbeec1b887da3feb2',
+    imagePath: '/certificates/oracle-ai-foundations.jpg',
+    category: 'AI & DSA',
+    accent: '#f97316',
+    summary:
+      'Oracle University certification (Exam 1Z0-1122-26, valid through Dec 2028) validating AI, Machine Learning, Deep Learning, Generative AI, LLMs, and OCI AI services.',
+    skills: ['Generative AI', 'LLMs', 'Machine Learning', 'Oracle Cloud (OCI)'],
+  },
   {
     id: 'hr-swe',
     title: 'Software Engineer Certificate',

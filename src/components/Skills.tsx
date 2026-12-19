@@ -7,6 +7,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const CATEGORIES: Array<'All' | SkillItem['category']> = [
   'All',
+  'AI / LLM',
   'Frontend',
   'Backend',
   'Databases',

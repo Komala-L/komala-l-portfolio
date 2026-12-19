@@ -16,6 +16,61 @@ import { SpotlightCard } from './SpotlightCard';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function ProjectPreview({ type }: { type: ProjectItem['visualType'] }) {
+  if (type === 'archlive') {
+    const wave = [32, 64, 45, 88, 72, 95, 58, 82, 40, 68, 52, 76];
+    return (
+      <div className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-xl border border-indigo-500/25 bg-[#090912] p-3.5">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.16),transparent_65%)]" />
+        <div className="relative flex items-center justify-between font-mono text-[10px]">
+          <span className="text-zinc-400">ARCHLIVE AI · STUDIO</span>
+          <span className="flex items-center gap-1.5 rounded border border-cyan-500/35 bg-cyan-500/15 px-2 py-0.5 text-cyan-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+            GEMINI LIVE · GROQ
+          </span>
+        </div>
+
+        <div className="relative my-auto flex items-center justify-between gap-2 px-1">
+          <div className="flex h-12 items-end gap-1">
+            {wave.map((h, i) => (
+              <motion.span
+                key={i}
+                animate={{ scaleY: [0.55, 1, 0.65] }}
+                transition={{
+                  duration: 1.4 + (i % 3) * 0.25,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: i * 0.05,
+                }}
+                style={{ height: `${h}%`, transformOrigin: 'bottom' }}
+                className="w-1 rounded-full bg-gradient-to-t from-indigo-500 via-violet-400 to-cyan-300"
+              />
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-1.5">
+            {[
+              { label: 'FastAPI', color: 'border-indigo-500/40 text-indigo-300' },
+              { label: 'pgvector', color: 'border-cyan-500/40 text-cyan-300' },
+              { label: 'Chaos Sim', color: 'border-amber-500/40 text-amber-300' },
+              { label: 'Auto-Heal', color: 'border-emerald-500/40 text-emerald-300' },
+            ].map((node) => (
+              <span
+                key={node.label}
+                className={`rounded-md border bg-white/[0.03] px-2 py-1 text-center font-mono text-[9px] font-semibold ${node.color}`}
+              >
+                {node.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative flex items-center justify-between font-mono text-[10px] text-zinc-500">
+          <span>WebSocket Voice → Canvas</span>
+          <span className="text-emerald-400">138 Pytest Pass</span>
+        </div>
+      </div>
+    );
+  }
   if (type === 'geojson') {
     return (
       <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-violet-500/20 bg-[#090912]">
@@ -113,6 +168,7 @@ const SECONDARY_FILTERS = ['All', 'Full Stack', 'Frontend', 'AI'] as const;
 type SecondaryFilter = (typeof SECONDARY_FILTERS)[number];
 
 const FLAGSHIP_ACCENTS: Record<string, string> = {
+  archlive: '#22d3ee',
   nexora: '#38bdf8',
   aegis: '#10b981',
   soundify: '#a855f7',
@@ -163,7 +219,7 @@ export function Projects() {
               Featured Projects
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-              Curated systems showcasing backend architecture, geospatial discovery, ACID transactions, and full-stack product craft.
+              Curated systems showcasing real-time agentic AI, geospatial discovery, ACID transactions, and full-stack product craft.
             </p>
           </div>
 
@@ -173,7 +229,7 @@ export function Projects() {
             rel="noreferrer"
             className="group inline-flex items-center gap-2 self-start rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-all hover:border-violet-500/50 hover:text-violet-500 sm:self-auto"
           >
-            View All 19 Repos on GitHub
+            View All Repos on GitHub
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </motion.div>
